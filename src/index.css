@@ -1,0 +1,119 @@
+/* Global app styles and custom Leaflet marker styles. */
+
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  color: #e5e7eb;
+  background: #020617;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Leaflet map background and popup theme. */
+.leaflet-container {
+  background: #020617;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: rgba(15, 23, 42, 0.95);
+  color: white;
+  border-radius: 16px;
+}
+
+.leaflet-popup-content {
+  margin: 14px 16px;
+}
+
+/*
+  CSS-based GPS markers.
+  This avoids external marker image assets and keeps the project cleaner for GitHub.
+*/
+.gps-marker {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.gps-marker::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  animation: gpsPulse 1.8s infinite;
+}
+
+.gps-marker-dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  border: 3px solid white;
+  z-index: 2;
+}
+
+/* Real GPS marker color. */
+.gps-marker-real {
+  background: rgba(56, 189, 248, 0.22);
+}
+
+.gps-marker-real::before {
+  background: rgba(56, 189, 248, 0.28);
+}
+
+.gps-marker-real .gps-marker-dot {
+  background: #38bdf8;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.85);
+}
+
+/* Simulated movement marker color. */
+.gps-marker-sim {
+  background: rgba(34, 197, 94, 0.22);
+}
+
+.gps-marker-sim::before {
+  background: rgba(34, 197, 94, 0.28);
+}
+
+.gps-marker-sim .gps-marker-dot {
+  background: #22c55e;
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.85);
+}
+
+/* Expanding pulse animation around each marker. */
+@keyframes gpsPulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
